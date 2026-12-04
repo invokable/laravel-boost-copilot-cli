@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Revolution\Laravel\Boost;
 
-use Illuminate\Support\Str;
 use Laravel\Boost\Contracts\SupportsGuidelines;
 use Laravel\Boost\Contracts\SupportsMcp;
 use Laravel\Boost\Contracts\SupportsSkills;
@@ -13,8 +12,6 @@ use Laravel\Boost\Install\Enums\Platform;
 
 class CopilotCli extends Agent implements SupportsGuidelines, SupportsMcp, SupportsSkills
 {
-    protected static bool $fake_testbench = false;
-
     protected static bool $fake_wsl = false;
 
     public function name(): string
@@ -93,10 +90,7 @@ class CopilotCli extends Agent implements SupportsGuidelines, SupportsMcp, Suppo
         return [
             'type' => 'local',
             'command' => $this->convertCommandToPhpPath($command),
-            'args' => array_values(array_filter([
-                ! $this->isRunningInTestbench() ? 'artisan' : false,
-                'boost:mcp',
-            ])),
+            'args' => $args,
             'env' => $env,
             'tools' => ['*'],
         ];
@@ -107,10 +101,6 @@ class CopilotCli extends Agent implements SupportsGuidelines, SupportsMcp, Suppo
      */
     public function convertCommandToPhpPath(string $command): string
     {
-        if ($this->isRunningInTestbench()) {
-            return './vendor/bin/testbench';
-        }
-
         if ($this->isRunningInsideWsl()) {
             return $this->getPhpPath();
         }
@@ -127,21 +117,11 @@ class CopilotCli extends Agent implements SupportsGuidelines, SupportsMcp, Suppo
         return ! empty(getenv('WSL_DISTRO_NAME')) || ! empty(getenv('IS_WSL'));
     }
 
-    public function isRunningInTestbench(): bool
-    {
-        if (static::$fake_testbench) {
-            return true;
-        }
-
-        return defined('TESTBENCH_CORE');
-    }
-
     /**
      * Indicates if the Copilot CLI is being faked for testing purposes.
      */
-    public static function fake(bool $testbench = true, bool $wsl = true): void
+    public static function fake(bool $wsl = true): void
     {
-        static::$fake_testbench = $testbench;
         static::$fake_wsl = $wsl;
     }
 }

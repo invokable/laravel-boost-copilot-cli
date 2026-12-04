@@ -12,5 +12,5 @@ The MCP server is configured in `.github/mcp.json` and automatically loaded by C
   - Tools like `database-query`, `database-schema` may return limited or no results.
   - Basic tools like `application-info`, `search-docs` should work normally.
 - Focus on package-specific development tasks: writing tests, implementing package features, and ensuring compatibility with Laravel.
-- Use `vendor/bin/testbench` commands instead of `php artisan` when needed.
+- Use `php vendor/bin/testbench` commands instead of `php artisan` when needed.
 @endif

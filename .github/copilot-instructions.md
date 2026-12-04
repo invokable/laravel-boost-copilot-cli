@@ -6,9 +6,9 @@ This is a Laravel package that provides custom CodeEnvironment integration for G
 
 ## Technology Stack
 
-- **Language**: PHP 8.2+
+- **Language**: PHP 8.3+
 - **Framework**: Laravel 12.x+
-- **Dependencies**: Laravel Boost 2.0+
+- **Dependencies**: Laravel Boost 2.11+
 - **Target Platforms**: macOS, WSL, Linux (Native Windows is not recommended but is supported)
 - **Testing**: Pest PHP 4.x
 - **Code Quality**: Laravel Pint (PSR-12)

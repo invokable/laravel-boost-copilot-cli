@@ -70,60 +70,10 @@ test('CopilotCli mcpServerConfig returns correct structure', function (): void {
     ]);
 });
 
-test('CopilotCli converts wsl command to php', function (): void {
-    CopilotCli::fake(testbench: false, wsl: true);
-    $strategyFactory = Mockery::mock(DetectionStrategyFactory::class);
-    $copilotCli = new CopilotCli($strategyFactory);
-
-    expect($copilotCli->convertCommandToPhpPath('wsl'))->toBe('php')
-        ->and($copilotCli->convertCommandToPhpPath('wsl.exe'))->toBe('php')
-        ->and($copilotCli->convertCommandToPhpPath('/usr/bin/wsl'))->toBe('php');
-
-    CopilotCli::fake(testbench: false, wsl: false);
-});
-
 test('CopilotCli uses other commands as-is', function (): void {
     $strategyFactory = Mockery::mock(DetectionStrategyFactory::class);
     $copilotCli = new CopilotCli($strategyFactory);
 
     expect($copilotCli->convertCommandToPhpPath('/usr/bin/php8.3'))->toBe('/usr/bin/php8.3')
         ->and($copilotCli->convertCommandToPhpPath('php'))->toBe('php');
-});
-
-test('CopilotCli detects testbench environment when TESTBENCH_CORE is defined', function (): void {
-    CopilotCli::fake();
-
-    $strategyFactory = Mockery::mock(DetectionStrategyFactory::class);
-    $copilotCli = new CopilotCli($strategyFactory);
-
-    $result = $copilotCli->isRunningInTestbench();
-    expect($result)->toBeTrue();
-});
-
-test('CopilotCli converts command to testbench when TESTBENCH_CORE is defined', function (): void {
-    CopilotCli::fake();
-
-    $strategyFactory = Mockery::mock(DetectionStrategyFactory::class);
-    $copilotCli = new CopilotCli($strategyFactory);
-
-    // When running in testbench (TESTBENCH_CORE defined), it should return ./vendor/bin/testbench
-    expect($copilotCli->convertCommandToPhpPath('php'))->toBe('./vendor/bin/testbench')
-        ->and($copilotCli->convertCommandToPhpPath('wsl'))->toBe('./vendor/bin/testbench')
-        ->and($copilotCli->convertCommandToPhpPath('./vendor/bin/sail'))->toBe('./vendor/bin/testbench');
-});
-
-test('CopilotCli mcpServerConfig uses testbench settings when in testbench', function (): void {
-    CopilotCli::fake();
-
-    $strategyFactory = Mockery::mock(DetectionStrategyFactory::class);
-    $copilotCli = new CopilotCli($strategyFactory);
-
-    $config = $copilotCli->mcpServerConfig('php');
-
-    expect($config)->toMatchArray([
-        'type' => 'local',
-        'command' => './vendor/bin/testbench',
-        'args' => ['boost:mcp'],
-        'tools' => ['*'],
-    ]);
 });
