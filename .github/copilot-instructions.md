@@ -6,11 +6,11 @@ This is a Laravel package that provides custom CodeEnvironment integration for G
 
 ## Technology Stack
 
-- **Language**: PHP 8.3+
+- **Language**: PHP 8.4+
 - **Framework**: Laravel 12.x+
 - **Dependencies**: Laravel Boost 2.11+
 - **Target Platforms**: macOS, WSL, Linux (Native Windows is not recommended but is supported)
-- **Testing**: Pest PHP 4.x
+- **Testing**: Pest PHP 5.x
 - **Code Quality**: Laravel Pint (PSR-12)
 
 ## Commands
@@ -77,8 +77,9 @@ composer run test:lint     # Check code formatting
     "mcpServers": {
         "laravel-boost": {
             "type": "local",
-            "command": "./vendor/bin/testbench",
+            "command": "php",
             "args": [
+                "vendor/bin/testbench"
                 "boost:mcp"
             ],
             "tools": [
