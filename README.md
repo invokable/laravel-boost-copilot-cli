@@ -10,7 +10,7 @@ Docs: [English](https://kawax.biz/en/packages/laravel-boost-copilot-cli) [Japane
 
 ## Requirements
 
-- PHP >= 8.3
+- PHP >= 8.4
 - Laravel >= 12.x
 - [Laravel Boost](https://github.com/laravel/boost) >= 2.11
 - [Copilot CLI](https://github.com/github/copilot-cli) >= 1.0.61
