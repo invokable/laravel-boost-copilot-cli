@@ -24,7 +24,7 @@ test('guidelines contain testbench section', function (): void {
     $guidelinePath = __DIR__.'/../../resources/boost/guidelines/core.blade.php';
     $content = File::get($guidelinePath);
 
-    expect($content)->toContain('@if(defined(\'TESTBENCH_CORE\'))')
+    expect($content)->toContain('@if(Orchestra\Sidekick\is_testbench_cli())')
         ->and($content)->toContain('Laravel Package Development Environment')
         ->and($content)->toContain('vendor/bin/testbench');
 });
