@@ -3,7 +3,7 @@
 This project uses Laravel Boost to provide MCP (Model Context Protocol) tools for GitHub Copilot CLI.
 The MCP server is configured in `.github/mcp.json` and automatically loaded by Copilot CLI.
 
-@if(defined('TESTBENCH_CORE'))
+@if(Orchestra\Sidekick\is_testbench_cli())
 ### Laravel Package Development Environment
 - This is a **Laravel package development project** using Orchestra Testbench, not a standard Laravel application.
 - The environment differs significantly from a typical Laravel project - there is no full application context, database, or application-specific models.
